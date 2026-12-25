@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102331">
+<meta name="description" content="Ett riktigt klurigt Bergen-quiz om historia, stadsdelar, dialekt, kultur och lokalkunskap.">
+<title>Bergen på djupet – 20 kluriga frågor</title>
+<style>
+:root{--bg:#091722;--panel:#122938;--panel2:#193747;--gold:#f0cb82;--cream:#fff7e8;--muted:#bdcbd0;--line:#526a70;--red:#a43b3b;--green:#286044}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:radial-gradient(ellipse at top,#244957,#091722 68%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto}
+.banner{position:relative;overflow:hidden;text-align:center;padding:30px 18px 26px;border:1px solid #9a8050;border-radius:20px 20px 0 0;background:linear-gradient(130deg,#123b3b,#102b40 58%,#572c35)}
+.banner:before{content:"✦  ⚓  ✧  ⛰  ✧  ⚓  ✦";display:block;color:#d7e7e4;letter-spacing:7px;font-size:18px;margin-bottom:13px}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:4px;font-size:.76rem}
+h1{font-family:Georgia,serif;color:#ffe2a3;font-size:clamp(31px,7vw,52px);margin:9px 0 5px;text-shadow:0 3px 12px #0008}
+.banner p{margin:0;color:#e5e9df;letter-spacing:1.5px;font-weight:700}
+main{background:linear-gradient(145deg,#172e3c,#102331);border:1px solid #9a8050;border-top:0;border-radius:0 0 20px 20px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 45px #0008}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-weight:800;flex-wrap:wrap}
+.progress{height:8px;background:#344955;border-radius:8px;overflow:hidden;margin:14px 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,#5a9a91,#f0cb82);transition:width .25s}
+.intro{text-align:center;padding:8px 0 20px}.intro h2,.result h2{color:var(--gold)}.intro p{color:var(--muted);line-height:1.75;max-width:650px;margin:14px auto 24px}
+.primary{border:0;border-radius:12px;background:linear-gradient(#b34a42,#792d35);color:#fff8ed;font-weight:850;font-size:1.04rem;padding:15px 23px;box-shadow:0 5px 0 #4c2027;cursor:pointer}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #4c2027}
+#game[hidden],#welcome[hidden]{display:none}
+.question{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.45;margin:0 0 22px;color:#fff1d1}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{min-height:68px;text-align:left;padding:14px;border:1px solid #60777d;border-radius:12px;background:#203d4b;color:var(--cream);font:inherit;cursor:pointer;line-height:1.4;transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--gold);background:#2b4b58}
+.answer:disabled{opacity:1;cursor:default}.answer.correct{border:2px solid #80c99d;background:#174631}.answer.wrong{border:2px solid #e48e84;background:#572d34}
+.feedback{display:none;margin-top:18px;padding:15px;border-radius:12px;line-height:1.6}.feedback.show{display:block}.feedback.good{background:#174631;border:1px solid #80c99d}.feedback.bad{background:#572d34;border:1px solid #e48e84}
+.actions{display:flex;justify-content:flex-end;margin-top:20px}.primary:disabled{opacity:.4;cursor:not-allowed}
+.result{display:none;text-align:center;padding:18px 0}.result.show{display:block}.score{font-size:clamp(2.7rem,10vw,4rem);color:var(--gold);font-weight:900}.result p{color:var(--muted);line-height:1.6}
+.share{margin-top:25px;border-top:1px solid var(--line);padding-top:18px;text-align:center}.small{font-size:.9rem;color:var(--muted)}.secondary{border:1px solid #9a8050;color:#ffe2a3;background:#203d4b;border-radius:10px;padding:11px 16px;cursor:pointer;font:inherit}
+.sources{margin-top:22px;padding-top:14px;border-top:1px solid #344955;color:#9eb0b5;font-size:.78rem;line-height:1.7;text-align:center}.sources a{color:#e4c98f}
+@media(max-width:600px){body{padding:8px}.answers{grid-template-columns:1fr}main{padding:18px}.banner{padding:25px 12px}.answer{min-height:58px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="banner"><div class="eyebrow">VESTLAND · HISTORIE · LOKALKUNNSKAP</div><h1>BERGEN PÅ DJUPET</h1><p>20 spørsmål for den som virkelig kjenner byen</p></header>
+<main>
+<div class="meta"><span id="counter">⛰️ 20 frågor</span><span id="score">🏆 Poäng: 0</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<section class="intro" id="welcome">
+<h2>Är du bergensare på riktigt?</h2>
+<p>Det här är inget vanligt turistquiz. Här testas kunskaper om Bergens medeltida handel, bränder, stadsgeografi, bergensisk dialekt, traditioner och kulturarv. Fyra alternativ – men bara ett håller hela vägen. Perfekt för den som tror sig kunna Bergen utan och innan.</p>
+<button class="primary" id="start" type="button">Starta Bergen-quizet ⚓</button>
+</section>
+<section id="game" hidden>
+<h2 class="question" id="question"></h2>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="next" type="button" disabled>Nästa fråga →</button></div>
+</section>
+<section class="result" id="result">
+<h2>Du har gått Bergen runt! 🏔️</h2><div class="score" id="finalScore"></div><h2 id="message"></h2><p id="details"></p>
+<button class="primary" id="restart" type="button">Utmana Bergen igen ↻</button>
+</section>
+<div class="share"><p class="small">Skicka länken till familjen – alla spelar på sin egen mobil och får en egen poängställning.</p><button class="secondary" id="shareBtn" type="button">Dela quizet ↗</button></div>
+<div class="sources">Faktagrund: <a href="https://www.bergen.kommune.no/omkommunen/fakta-om-bergen/historie" target="_blank" rel="noopener">Bergen kommune</a> · <a href="https://whc.unesco.org/en/list/59/" target="_blank" rel="noopener">UNESCO – Bryggen</a> · <a href="https://snl.no/Bergen_-_historie" target="_blank" rel="noopener">Store norske leksikon</a> · <a href="https://www.bergen.kommune.no/hvaskjer/tema/bryggenverdensarv-i-bergen/verdensarvstedet-bryggen/bryggen-en-kort-historie" target="_blank" rel="noopener">Bryggens historia</a></div>
+</main></div>
+<script>
+const questions = [
+{q:"Vilket år räknas traditionellt som året då Bergen grundades av kung Olav Kyrre?",a:["1030","1066","1070","1101"],c:2,e:"Bergen kommun anger 1070 som grundläggningsåret och kopplar stadens grundande till kung Olav Kyrre."},
+{q:"Vad betyder det äldre stadsnamnet «Bjørgvin» ungefär?",a:["Den skyddade fjorden","Den gröna ängen mellan bergen","Kungens handelsplats","Bergen vid havet"],c:1,e:"Namnet förklaras av bjørg (berg) och vin (grön äng eller betesmark) – alltså den gröna ängen mellan bergen."},
+{q:"Fram till vilket år var Bergen Norges kungliga huvudstad och kungens huvudsäte?",a:["1217","1299","1349","1380"],c:1,e:"Kungens huvudfunktioner flyttades till Oslo 1299. Bergen hade fram till dess varit kungligt maktcentrum."},
+{q:"Vilket år antogs Magnus Lagabøtes bylov för Bergen – en lag som uppmärksammades med 750-årsjubileum 2026?",a:["1176","1236","1276","1316"],c:2,e:"Bergens bylov antogs 1276 under Magnus Lagabøte. 2026 är det 750 år sedan."},
+{q:"Vilken kombination beskriver de fyra hanseatiska handelskontoren bäst?",a:["Bergen, Oslo, Trondheim och Stavanger","Bergen, London, Brugge och Novgorod","Bergen, Lübeck, Hamburg och Bremen","Bergen, Riga, Visby och Tallinn"],c:1,e:"De fyra utländska kontoren låg i Bergen, London, Brugge och Novgorod. Bergen var ett hanseatiskt kontor – inte en formell Hansastad."},
+{q:"Vilken vara från Nordnorge var själva motorn i hanseaternas handel på Bryggen?",a:["Tjärat virke","Torkad torsk (klippfisk/tørrfisk)","Järnmalm","Sälskinn"],c:1,e:"Tørrfisk från Nordnorge var den centrala exportvaran. Hanseaterna kontrollerade handeln med den genom kungliga privilegier."},
+{q:"Vad hände med det tyska hanseatiska kontoret på Bryggen år 1754?",a:["Det flyttades till Trondheim","Det ombildades till Det Norske Kontor","Det blev ett kungligt myntverk","Det stängdes efter en jordbävning"],c:1,e:"År 1754 gick Det tyske Kontor över till Det Norske Kontor, efter att den hanseatiska dominansen gradvis försvagats."},
+{q:"Vilken brand ligger bakom den huvudsakliga återuppbyggnadsstruktur som präglar Bryggen än i dag?",a:["Branden 1561","Branden 1702","Branden 1855","Branden 1916"],c:1,e:"Den stora stadsbranden 1702 förstörde nästan hela staden. Bryggen återuppbyggdes i huvudsak med äldre tomtstruktur och byggnadssätt."},
+{q:"Vilken händelse skadade Bryggens tak och byggnader svårt 1944?",a:["En brand efter ett blixtnedslag i Fløyen","Explosionen av ett nederländskt ammunitionsfartyg i hamnen","En jordbävning i Byfjorden","En stormflod från Nordsjön"],c:1,e:"År 1944 exploderade ett nederländskt ammunitionsfartyg i hamnen. Tryckvågen skadade byggnader och många tak på Bryggen."},
+{q:"Vilket år brann den nordligaste delen av Bryggen, där området senare fick en ny hotellbyggnad?",a:["1923","1944","1955","1968"],c:2,e:"Den nordligaste delen av Bryggen brann 1955. Området byggdes senare om efter arkeologiska undersökningar."},
+{q:"Vilket av följande påståenden om Bryggen stämmer med UNESCO:s beskrivning?",a:["Det är den enda bevarade hanseatiska handelsstationen med tydliga byggnadsspår","Alla byggnader är ursprungliga från 1200-talet","Bryggen blev världsarv redan 1945","Området byggdes helt i sten efter branden 1702"],c:0,e:"UNESCO beskriver Bryggen som det enda bevarade av Hansans fyra utländska kontor där den historiska bebyggelsestrukturen fortfarande kan upplevas."},
+{q:"Vilket år skrevs Bryggen in på UNESCO:s världsarvslista?",a:["1965","1973","1979","1987"],c:2,e:"Bryggen skrevs in på UNESCO:s världsarvslista 1979."},
+{q:"Vilket berg är högst av de två välkända stadsbergen Fløyen och Ulriken?",a:["Fløyen, cirka 400 meter","Ulriken, cirka 643 meter","De är exakt lika höga","Fløyen, cirka 643 meter"],c:1,e:"Ulriken är det högsta av Bergens sju fjäll som brukar räknas i den klassiska stadsprofilen, cirka 643 meter över havet."},
+{q:"Vilket påstående om Bergens sju fjäll är mest korrekt?",a:["Det finns en enda officiell lista som alltid används","Ulriken ingår, men vilka toppar som räknas kan variera mellan traditioner","Fløyen räknas aldrig som ett av fjällen","Alla sju ligger över 600 meter"],c:1,e:"Ulriken och Fløyen är välkända delar av Bergens fjällvärld, men uppräkningen av «de sju fjällen» varierar något mellan traditioner."},
+{q:"Vilket år öppnade Fløibanen för första gången?",a:["1898","1918","1938","1961"],c:1,e:"Fløibanen invigdes 1918 och har sedan dess varit en av Bergens mest kända bergbanor."},
+{q:"Vilken kung förknippas med Håkonshallen, som uppfördes under 1200-talet?",a:["Håkon Håkonsson","Olav Tryggvason","Harald Hårfagre","Magnus den gode"],c:0,e:"Håkon Håkonsson lät uppföra Håkonshallen som del av det kungliga anläggningsområdet i Bergenhus på 1200-talet."},
+{q:"Vilken tonsättare föddes i Bergen 1843 och fick sitt hem Troldhaugen utanför staden?",a:["Johan Svendsen","Edvard Grieg","Geirr Tveitt","Ole Bull"],c:1,e:"Edvard Grieg föddes i Bergen 1843. Han och Nina Grieg bodde på Troldhaugen från 1885."},
+{q:"Vad är ett «buekorps» i bergensisk tradition?",a:["En grupp roddare som tävlar i Vågen","Ett organiserat ungdomskår med historiska marsch- och drilltraditioner","En särskild sorts fiskebåt","En kör som sjunger bergensiska sjömansvisor"],c:1,e:"Buekorps är en särpräglad Bergenstradition där barn och ungdomar organiserar egna kårer med marsch, trummor och historiska roller."},
+{q:"Vilket ord används ofta i bergensisk dialekt för «vad»?",a:["Kem","Ka","Kor","Koffor"],c:1,e:"«Ka» betyder «vad» på bergensiska. «Kem» betyder vem, «kor» var och «koffor» varför."},
+{q:"Vilken beskrivning av bergensisk dialekt är mest träffsäker?",a:["Den har traditionellt skorrande r som i östra Norge","Den är känd för skarre-r och former som «eg» och «ikkje»","Den saknar helt personliga pronomen","Den är i grunden en variant av danska"],c:1,e:"Bergensmålet är känt för skarre-r och former som «eg» och «ikkje». Dialekten har samtidigt variation mellan generationer och miljöer."}
+];
+document.addEventListener("DOMContentLoaded",()=>{
+let index=0,points=0,locked=false;
+const el=id=>document.getElementById(id),welcome=el("welcome"),game=el("game"),result=el("result"),next=el("next");
+function top(){el("counter").textContent="⛰️ Fråga "+(index+1)+" av "+questions.length;el("score").textContent="🏆 Poäng: "+points;el("bar").style.width=(index/questions.length*100)+"%";}
+function begin(){index=0;points=0;welcome.hidden=true;result.classList.remove("show");game.hidden=false;render();}
+function render(){locked=false;top();const q=questions[index];el("question").textContent=q.q;const box=el("answers");box.replaceChildren();el("feedback").className="feedback";el("feedback").textContent="";next.disabled=true;next.textContent=index===questions.length-1?"Visa resultat →":"Nästa fråga →";q.a.forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+") "+answer;b.addEventListener("click",()=>choose(i));box.appendChild(b);});}
+function choose(choice){if(locked)return;locked=true;const q=questions[index];Array.from(el("answers").children).forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");if(i===choice&&choice!==q.c)b.classList.add("wrong");});const ok=choice===q.c;if(ok)points++;el("score").textContent="🏆 Poäng: "+points;const f=el("feedback");f.className="feedback show "+(ok?"good":"bad");f.textContent=(ok?"✓ Rätt! ":"✕ Inte riktigt. ")+q.e;next.disabled=false;}
+function finish(){game.hidden=true;result.classList.add("show");el("bar").style.width="100%";el("counter").textContent="⛰️ Klart!";el("finalScore").textContent=points+" / "+questions.length;el("message").textContent=points>=18?"Bergenshistoriker! Svigerfar får passa sig.":points>=15?"Du kan Bergen imponerande väl!":points>=11?"En äkta Bergen-kännare på god väg.":points>=7?"Du har koll på en del – men Bergen har fler hemligheter.":"Bergen kräver mer än ett snabbt besök. På 'an igjen!";el("details").textContent="Du fick "+points+" av "+questions.length+" rätt ("+Math.round(points/questions.length*100)+" %). Varje fråga ger en poäng.";}
+function goNext(){if(!locked)return;index++;if(index===questions.length)finish();else render();}
+el("start").addEventListener("click",begin);next.addEventListener("click",goNext);el("restart").addEventListener("click",begin);
+el("shareBtn").addEventListener("click",async()=>{const data={title:"Bergen på djupet – 20 kluriga frågor",text:"Hur väl känner du Bergen? Testa dig här!",url:location.href};if(navigator.share){try{await navigator.share(data);}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert("Länken är kopierad!");}catch(e){window.prompt("Kopiera länken:",location.href);}}});
+});
+</script>
+</body></html>
